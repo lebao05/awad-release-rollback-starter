@@ -1,0 +1,15 @@
+.git
+.gitignore
+.dockerignore
+env
+tools
+test
+deploy
+docs
+node_modules
+coverage
+*.log
+*.txt
+*.md
+compose.yaml
+Dockerfile
