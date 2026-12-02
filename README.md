@@ -15,6 +15,12 @@ the marks.
 You need Docker with Compose, Node 22.13 or later, and Git. It runs on Windows, macOS and
 Linux; all the scripts are Node, none are shell.
 
+The production image is built with `docker build --build-arg APP_VERSION=1.0.0 -t linkbox:v1 .`.
+It reads `APP_ENV`, `BASE_URL`, `DB_PATH`, and `ADMIN_TOKEN` at runtime, and stores its SQLite
+database at `/data/app.db` by default. Mount `/data` as a persistent volume. Production requires
+a non-default `ADMIN_TOKEN`. Starting the image only starts the server; run
+`node src/migrate.js up` explicitly in a one-off container when the schema needs migration.
+
 ## How it fits together
 
 ```
